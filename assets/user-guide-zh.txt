@@ -1,0 +1,24 @@
+﻿AutoCAD 图纸中英标注 v0.1.0 RC7
+
+1. 首次使用：在技能目录把 assets\WBTRANS.lsp 复制到图纸目录，
+   在 AutoCAD 里 APPLOAD 加载它（插件纯 ASCII，无需其他文件）。
+2. 在已保存的 DWG 副本上输入 WBEXP，框选要翻的文字所在图层回车。
+   同目录生成 <图名>_WB_JOB.csv。
+3. 把这个 CSV 的完整路径发给 WorkBuddy。WorkBuddy 会：
+   - 查字典 assets\WB_DICT.csv，有则按字典翻译；
+   - 缺的词由 WorkBuddy 补译并写入 CSV。
+4. 回到 AutoCAD 输入 WBIMP 回车。英文写到 WB-EN 层，同时同目录
+   完整成功后自动保存本轮候选词对新表 <图名>_WB_PAIRS.csv（两列 chinese,english）。
+   旧表先备份再替换，失败时看日志，不要误用旧表。
+   不自动存盘：满意 Ctrl+S，不满意 U 撤回（CSV 独立保存，撤销后弃用本轮词对）。
+5. 新表不会自动进字典。想加入字典时把新表路径发给 WorkBuddy，
+   由 WorkBuddy 用 wb_job.py --dict-add 合并（先预览确认，冲突不覆盖，新增冲突词不加入，自动备份）。
+6. 字典 assets\WB_DICT.csv 是两列 chinese,english 的 CSV，GBK 编码，
+   可直接用 Excel 增删改，另存时选 CSV(逗号分隔/ANSI-GBK)。
+7. 命令只有两条：WBEXP、WBIMP。插件不改图层锁定、不自动保存 DWG。
+
+编码：WBTRANS.lsp 纯 ASCII；WB_DICT.csv / WB_JOB.csv / WB_PAIRS.csv GBK+CRLF。
+
+新版不再自动跳过 CT室 等中英混合文字。旧表中 source=skip 的行请核对。
+原始 JOB CSV 可能含公式样式的图纸原文；Excel 请使用数据导入，列类型选文本。
+真实工程数据、自定义词典及备份不要上传 GitHub。
